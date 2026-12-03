@@ -1,0 +1,4 @@
+import React from 'react'; import { LoaderCircle, AlertCircle, RefreshCw, SearchX } from 'lucide-react';
+export function Loading({text='Loading opportunities...'}){return <div className="state-card"><LoaderCircle className="spin" size={28}/><strong>{text}</strong><span className="muted">This may take a moment.</span></div>}
+export function ErrorState({message,onRetry}){return <div className="state-card"><AlertCircle size={28}/><strong>We couldn't load the jobs</strong><span className="muted">{message}</span><button className="btn btn-primary" onClick={onRetry}><RefreshCw size={16}/> Try again</button></div>}
+export function EmptyState({text='No opportunities match these filters.'}){return <div className="state-card"><SearchX size={28}/><strong>No results found</strong><span className="muted">{text}</span></div>}
